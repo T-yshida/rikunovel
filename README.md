@@ -1,65 +1,49 @@
-# rikunovel README
+# RikuNovel
 
-This is the README for your extension "rikunovel". After writing up a brief description, we recommend including the following sections.
+RikuNovelは、Unity製ノベルゲーム [RikuLove Neglect](https://github.com/T-yshida/RikuLoveNeglect) のシナリオを書くためのVisual Studio Code拡張です。対象ファイルは `.story.txt` です。
 
-## Features
+シナリオには、セリフや地の文と一緒に、背景・BGM・立ち絵の切り替えや、選択肢による分岐を書けます。書いたシナリオはゲーム側のUnityプロジェクトで読み込んで再生します。
 
-Describe specific features of your extension including screenshots of your extension in action. Image paths are relative to this README file.
+## 主な機能
 
-For example if there is an image subfolder under your extension project workspace:
+- **構文ハイライト**：セリフ、地の文、演出コマンド、選択肢などを区別して表示します。
+- **スニペット**：`choice` で選択肢と分岐のひな形を、`bg` で背景切り替えを、`enter` で立ち絵の登場コマンドを挿入できます。
+- **入力支援の実装**：背景などの入力候補、背景・BGMのホバー表示、コマンド引数の表示を行うコードが [extensions](extensions/) にあります。これらの機能を有効にするには、VS Codeに各プロバイダーを登録するエントリーポイントが必要です。
 
-\!\[feature X\]\(images/feature-x.png\)
+## シナリオの例
 
-> Tip: Many popular extensions utilize animations. This is an excellent way to show off your extension! We recommend short, focused animations that are easy to follow.
+```text
+<背景:1>
+N彼女がこちらを振り返った。
+彼女「もう少し、一緒にいてもいい？」
 
-## Requirements
+<選択肢:一緒にいる/今日は帰る>
+<選択肢:1>{
+あなた「うん。もう少し話そう」
+<値変化:親愛度/5>
+}
+<選択肢:2>{
+あなた「今日は帰るよ。また明日」
+}
+<選択肢:end>
 
-If you have any requirements or dependencies, add a section describing those and how to install and configure them.
+end
+```
 
-## Extension Settings
+この例では、背景を切り替えてから会話を表示します。「一緒にいる」を選んだ場合は、分岐先のセリフを表示して親愛度を5上げます。
 
-Include if your extension adds any VS Code settings through the `contributes.configuration` extension point.
+## ローカルで確認する
 
-For example:
+1. このリポジトリを取得し、ルートフォルダーをVS Codeで開きます。`package.json` の対応バージョン指定は `^1.125.0` です。
+2. `F5` を押して拡張機能の開発ホストを起動します。開発ホストでこのフォルダーを開き、[NeglectText](NeglectText/) 内の `.story.txt` ファイルを開きます。
+3. 構文ハイライトを確認します。空行に `choice` と入力して補完候補を開くと、選択肢のスニペットを試せます。
 
-This extension contributes the following settings:
+構文ハイライトとスニペットは `package.json` で宣言しています。補完やホバーなどの入力支援を動かすには、`package.json` が参照する `extension.js` をローカルに用意し、各プロバイダーを登録する必要があります。
 
-* `myExtension.enable`: Enable/disable this extension.
-* `myExtension.thing`: Set to `blah` to do something.
+## 記法リファレンス
 
-## Known Issues
-
-Calling out known issues can help limit users opening duplicate issues against your extension.
-
-## Release Notes
-
-Users appreciate release notes as you update your extension.
-
-### 1.0.0
-
-Initial release of ...
-
-### 1.0.1
-
-Fixed issue #.
-
-### 1.1.0
-
-Added features X, Y, and Z.
-
----
-
-## Working with Markdown
-
-You can author your README using Visual Studio Code. Here are some useful editor keyboard shortcuts:
-
-* Split the editor (`Cmd+\` on macOS or `Ctrl+\` on Windows and Linux).
-* Toggle preview (`Shift+Cmd+V` on macOS or `Shift+Ctrl+V` on Windows and Linux).
-* Press `Ctrl+Space` (Windows, Linux, macOS) to see a list of Markdown snippets.
-
-## For more information
-
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
-
-**Enjoy!**
+- [コマンド一覧](ruleMarkdown/コマンド一覧.md)
+- [背景一覧](ruleMarkdown/背景一覧.md)
+- [音楽一覧](ruleMarkdown/音楽一覧.md)
+- [キャラクター一覧](ruleMarkdown/キャラ一覧.md)
+- [シナリオのサンプル](NeglectText/)
